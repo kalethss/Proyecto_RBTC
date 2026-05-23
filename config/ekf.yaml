@@ -1,0 +1,27 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    sensor_timeout: 0.1
+    two_d_mode: true
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Configuración de Odometría (Ruedas)
+    odom0: /odom
+    odom0_config: [true,  true,  false, # X, Y, Z
+                   false, false, true,  # Roll, Pitch, Yaw
+                   true,  true,  false, # X vel, Y vel, Z vel
+                   false, false, true,  # Roll vel, Pitch vel, Yaw vel
+                   false, false, false] # X accel, Y accel, Z accel
+
+    # Configuración de la IMU
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  false, false, true,  # Confiamos en el Yaw de la IMU
+                  false, false, false,
+                  false, false, true,  # Confiamos en la velocidad de giro de la IMU
+                  true,  false, false] # Confiamos en la aceleración X
